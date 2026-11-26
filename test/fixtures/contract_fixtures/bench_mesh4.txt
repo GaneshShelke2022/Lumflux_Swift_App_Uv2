@@ -1,0 +1,17 @@
+# bench_mesh4 - contract fixture (V060_design.md C-14) for Lumflux Swift 1.1.0 and the bench
+# WRITTEN BY THE PC TWIN, scenario AA (Tests\esp_host\esp_host_mesh6.c): the REAL net_mesh_map.c of
+# TPF01-ESP-PANEL 0.8.0 with Tests\bench\bench_mesh4.hex loaded. Do not edit: run the twin again.
+# Format: one item per line, "<label> <hex bytes or value>"; '#' lines and blank lines are ignored.
+# comp_page0: Composition Data page 0 without the page byte (C-6.3 / C-6.4); map_page<k>_unprov /
+# _prov: MAP STATUS parameters (C-8.2) before / after provisioning; states_page0: STATES STATUS
+# parameters (C-8.3) after provisioning and SW1 pressed once (lamp 1 on); layout_blob / layout_hash:
+# the layout record and its CRC-32 (C-9.1 / C-9.2).
+# Program: four lamps on relays 1..4, scene 1 = lamps 1..4 on; DP map lamp n -> n.
+# Elements (element: device [models] @Location):
+#   1 Switch 1 [OnOff] @0x0001, 2 Switch 2 [OnOff] @0x0002, 3 Switch 3 [OnOff] @0x0003, 4 Switch 4 [OnOff] @0x0004
+comp_page0 e5 02 01 02 01 00 20 00 03 00 00 00 04 01 00 00 02 00 03 12 04 12 e5 02 01 00 01 00 01 00 00 10 02 00 01 00 00 10 03 00 01 00 00 10 04 00 01 00 00 10
+map_page0_unprov 01 00 01 04 04 18 37 a2 64 aa 37 a2 64 aa e6 61 20 89 00 08 00 04 01 00 01 85 00 00 00 01 02 00 02 85 00 00 00 01 03 00 03 85 00 00 00 01 04 00 04 85 00 00 00 01
+map_page0_prov 01 00 01 04 04 19 37 a2 64 aa 37 a2 64 aa e6 61 20 89 00 08 00 04 01 00 01 85 00 00 00 01 02 00 02 85 00 00 00 01 03 00 03 85 00 00 00 01 04 00 04 85 00 00 00 01
+states_page0 00 01 01 04 03 00 00 02 00 00 02 00 00 02 00 00
+layout_blob 01 04 00 01 01 00 02 01 00 03 01 00 04 01
+layout_hash AA64A237

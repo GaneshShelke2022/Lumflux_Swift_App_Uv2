@@ -1,0 +1,76 @@
+name: ble_mesh_app
+description: "Lumflux Swift: BLE Mesh provisioner and controller for Touchmatik 2M panels and TRF-02 input nodes."
+publish_to: 'none'
+
+# Lumflux Swift 1.10.0 (build 12) - mesh layout 1 - for TPF01-ESP-PANEL 0.6.0 and later (room link and identify
+# with 0.8.0; the KTH key card and the corridor lock with 0.9.0; the master lights and the door wait with 0.9.3), and
+# the TRF-02 Input Node (TRF02-ESP-INPUT 0.1.0, input node protocol 1) / AD IO Module (TRF02-ESP-IO 0.2.0 and later:
+# identify, rules on digital inputs; 0.4.0: the room link, the two-way switch, the door and balcony set-ups).
+# 1.7.0 = Keetronics' V2 look (approved by their owner) with the 1.5.0 KTH and 1.6.0 AD IO logic; 1.8.0 = the
+# GreatWhite release (GWE_V093_design.md L-93.1 .. L-93.7) in that look; 1.9.0 = the site fixes (GWE_V094_site_design.md
+# L-1 .. L-10, for TPF01-ESP-PANEL 0.9.4 / TRF02-ESP-IO 0.4.1) in that look; 1.10.0 = Keetronics' own changes to
+# 1.7.0+9 (their look, their bugs fixed) with every 1.8.0 / 1.9.0 feature.
+# The Android versionName / versionCode come from this line (build 12 installs over 1.9.0+11).
+version: 1.10.0+12
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # KIPL-maintained fork of nordic_nrf_mesh 0.13.0 + DooZ Android-nRF-Mesh-Library (V0.6.0 additions)
+  nordic_nrf_mesh:
+    path: ./vendor/nordic_nrf_mesh
+  flutter_reactive_ble: ^5.5.0
+  # State management for MeshController -> UI (ChangeNotifierProvider)
+  provider: ^6.1.2
+  # Runtime permission requests (Android 12+ BT scan/connect, Android 10/11 location, iOS)
+  # and the system Location Services check.
+  permission_handler: ^11.3.1
+  # Android SDK level, used to pick the right Bluetooth permission set.
+  device_info_plus: ^10.1.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  image_picker: ^1.1.2
+  http: ^1.2.0
+  geolocator: ^12.0.0
+  file_picker: ^8.0.0
+  share_plus: ^10.0.0
+  path_provider: ^2.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+  fake_async: any
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  image_path: "assets/icons/fev_icon.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
+  fonts:
+    - family: Segoe UI
+      fonts:
+        - asset: assets/fonts/segoeuisl.ttf
+          weight: 300
+        - asset: assets/fonts/segoeui.ttf
+          weight: 400
+        - asset: assets/fonts/seguisb.ttf
+          weight: 600
+        - asset: assets/fonts/segoeuib.ttf
+          weight: 700
+
+# reactive_ble_mobile is vendored for Android build compatibility; it is only an override.
+# nordic_nrf_mesh is a direct path dependency above (V0.6.0: the old column-0 entry here was
+# an ignored top-level key, so pub silently used the hosted 0.13.0 without our additions).
+dependency_overrides:
+  reactive_ble_mobile:
+    path: ./vendor/reactive_ble_mobile
